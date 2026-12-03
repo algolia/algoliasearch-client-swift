@@ -93,6 +93,7 @@ public extension SearchForHits {
         self.enableReRanking = searchParamsObject.enableReRanking
         self.reRankingApplyFilter = searchParamsObject.reRankingApplyFilter
         self.allowReRankingOnPersonalization = searchParamsObject.allowReRankingOnPersonalization
+        self.disableNeuralSearch = searchParamsObject.disableNeuralSearch
         self.indexName = indexName
         self.type = .default
     }
@@ -180,6 +181,7 @@ public extension SearchForFacets {
         self.enableReRanking = searchParamsObject.enableReRanking
         self.reRankingApplyFilter = searchParamsObject.reRankingApplyFilter
         self.allowReRankingOnPersonalization = searchParamsObject.allowReRankingOnPersonalization
+        self.disableNeuralSearch = searchParamsObject.disableNeuralSearch
         self.facet = options.facet
         self.indexName = options.indexName
         self.facetQuery = options.facetQuery

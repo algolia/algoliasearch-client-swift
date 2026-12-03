@@ -253,6 +253,8 @@ public struct SearchForHits: Codable, JSONEncodable {
     /// Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
     /// `allowReRankingOnPersonalization` is `true`.
     public var allowReRankingOnPersonalization: Bool?
+    /// Whether to disable NeuralSearch for this search.
+    public var disableNeuralSearch: Bool?
     /// Index name (case-sensitive).
     public var indexName: String
     public var type: SearchTypeDefault?
@@ -335,6 +337,7 @@ public struct SearchForHits: Codable, JSONEncodable {
         enableReRanking: Bool? = nil,
         reRankingApplyFilter: SearchReRankingApplyFilter? = nil,
         allowReRankingOnPersonalization: Bool? = nil,
+        disableNeuralSearch: Bool? = nil,
         indexName: String,
         type: SearchTypeDefault? = nil,
         extensions: SearchExtensions? = nil
@@ -415,6 +418,7 @@ public struct SearchForHits: Codable, JSONEncodable {
         self.enableReRanking = enableReRanking
         self.reRankingApplyFilter = reRankingApplyFilter
         self.allowReRankingOnPersonalization = allowReRankingOnPersonalization
+        self.disableNeuralSearch = disableNeuralSearch
         self.indexName = indexName
         self.type = type
         self.extensions = extensions
@@ -497,6 +501,7 @@ public struct SearchForHits: Codable, JSONEncodable {
         case enableReRanking
         case reRankingApplyFilter
         case allowReRankingOnPersonalization
+        case disableNeuralSearch
         case indexName
         case type
         case extensions
@@ -588,6 +593,7 @@ public struct SearchForHits: Codable, JSONEncodable {
         try container.encodeIfPresent(self.enableReRanking, forKey: .enableReRanking)
         try container.encodeIfPresent(self.reRankingApplyFilter, forKey: .reRankingApplyFilter)
         try container.encodeIfPresent(self.allowReRankingOnPersonalization, forKey: .allowReRankingOnPersonalization)
+        try container.encodeIfPresent(self.disableNeuralSearch, forKey: .disableNeuralSearch)
         try container.encode(self.indexName, forKey: .indexName)
         try container.encodeIfPresent(self.type, forKey: .type)
         try container.encodeIfPresent(self.extensions, forKey: .extensions)
@@ -674,6 +680,7 @@ extension SearchForHits: Hashable {
         hasher.combine(self.enableReRanking?.hashValue)
         hasher.combine(self.reRankingApplyFilter?.hashValue)
         hasher.combine(self.allowReRankingOnPersonalization?.hashValue)
+        hasher.combine(self.disableNeuralSearch?.hashValue)
         hasher.combine(self.indexName.hashValue)
         hasher.combine(self.type?.hashValue)
         hasher.combine(self.extensions?.hashValue)

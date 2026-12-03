@@ -251,6 +251,8 @@ public struct BrowseParamsObject: Codable, JSONEncodable {
     /// Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
     /// `allowReRankingOnPersonalization` is `true`.
     public var allowReRankingOnPersonalization: Bool?
+    /// Whether to disable NeuralSearch for this search.
+    public var disableNeuralSearch: Bool?
     /// Cursor to get the next page of the response.  The parameter must match the value returned in the response of a
     /// previous request. The last page of the response does not return a `cursor` attribute.
     public var cursor: String?
@@ -331,6 +333,7 @@ public struct BrowseParamsObject: Codable, JSONEncodable {
         enableReRanking: Bool? = nil,
         reRankingApplyFilter: SearchReRankingApplyFilter? = nil,
         allowReRankingOnPersonalization: Bool? = nil,
+        disableNeuralSearch: Bool? = nil,
         cursor: String? = nil
     ) {
         self.query = query
@@ -408,6 +411,7 @@ public struct BrowseParamsObject: Codable, JSONEncodable {
         self.enableReRanking = enableReRanking
         self.reRankingApplyFilter = reRankingApplyFilter
         self.allowReRankingOnPersonalization = allowReRankingOnPersonalization
+        self.disableNeuralSearch = disableNeuralSearch
         self.cursor = cursor
     }
 
@@ -487,6 +491,7 @@ public struct BrowseParamsObject: Codable, JSONEncodable {
         case enableReRanking
         case reRankingApplyFilter
         case allowReRankingOnPersonalization
+        case disableNeuralSearch
         case cursor
     }
 
@@ -575,6 +580,7 @@ public struct BrowseParamsObject: Codable, JSONEncodable {
         try container.encodeIfPresent(self.enableReRanking, forKey: .enableReRanking)
         try container.encodeIfPresent(self.reRankingApplyFilter, forKey: .reRankingApplyFilter)
         try container.encodeIfPresent(self.allowReRankingOnPersonalization, forKey: .allowReRankingOnPersonalization)
+        try container.encodeIfPresent(self.disableNeuralSearch, forKey: .disableNeuralSearch)
         try container.encodeIfPresent(self.cursor, forKey: .cursor)
     }
 }
@@ -658,6 +664,7 @@ extension BrowseParamsObject: Hashable {
         hasher.combine(self.enableReRanking?.hashValue)
         hasher.combine(self.reRankingApplyFilter?.hashValue)
         hasher.combine(self.allowReRankingOnPersonalization?.hashValue)
+        hasher.combine(self.disableNeuralSearch?.hashValue)
         hasher.combine(self.cursor?.hashValue)
     }
 }

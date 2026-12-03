@@ -252,6 +252,8 @@ public struct SearchSearchParamsObject: Codable, JSONEncodable {
     /// Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
     /// `allowReRankingOnPersonalization` is `true`.
     public var allowReRankingOnPersonalization: Bool?
+    /// Whether to disable NeuralSearch for this search.
+    public var disableNeuralSearch: Bool?
 
     public init(
         query: String? = nil,
@@ -328,7 +330,8 @@ public struct SearchSearchParamsObject: Codable, JSONEncodable {
         renderingContent: SearchRenderingContent? = nil,
         enableReRanking: Bool? = nil,
         reRankingApplyFilter: SearchReRankingApplyFilter? = nil,
-        allowReRankingOnPersonalization: Bool? = nil
+        allowReRankingOnPersonalization: Bool? = nil,
+        disableNeuralSearch: Bool? = nil
     ) {
         self.query = query
         self.similarQuery = similarQuery
@@ -405,6 +408,7 @@ public struct SearchSearchParamsObject: Codable, JSONEncodable {
         self.enableReRanking = enableReRanking
         self.reRankingApplyFilter = reRankingApplyFilter
         self.allowReRankingOnPersonalization = allowReRankingOnPersonalization
+        self.disableNeuralSearch = disableNeuralSearch
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -483,6 +487,7 @@ public struct SearchSearchParamsObject: Codable, JSONEncodable {
         case enableReRanking
         case reRankingApplyFilter
         case allowReRankingOnPersonalization
+        case disableNeuralSearch
     }
 
     // Encodable protocol methods
@@ -570,6 +575,7 @@ public struct SearchSearchParamsObject: Codable, JSONEncodable {
         try container.encodeIfPresent(self.enableReRanking, forKey: .enableReRanking)
         try container.encodeIfPresent(self.reRankingApplyFilter, forKey: .reRankingApplyFilter)
         try container.encodeIfPresent(self.allowReRankingOnPersonalization, forKey: .allowReRankingOnPersonalization)
+        try container.encodeIfPresent(self.disableNeuralSearch, forKey: .disableNeuralSearch)
     }
 }
 
@@ -652,5 +658,6 @@ extension SearchSearchParamsObject: Hashable {
         hasher.combine(self.enableReRanking?.hashValue)
         hasher.combine(self.reRankingApplyFilter?.hashValue)
         hasher.combine(self.allowReRankingOnPersonalization?.hashValue)
+        hasher.combine(self.disableNeuralSearch?.hashValue)
     }
 }

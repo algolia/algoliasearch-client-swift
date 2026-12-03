@@ -252,6 +252,8 @@ public struct SearchConsequenceParams: Codable, JSONEncodable {
     /// Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
     /// `allowReRankingOnPersonalization` is `true`.
     public var allowReRankingOnPersonalization: Bool?
+    /// Whether to disable NeuralSearch for this search.
+    public var disableNeuralSearch: Bool?
 
     public init(
         similarQuery: String? = nil,
@@ -330,7 +332,8 @@ public struct SearchConsequenceParams: Codable, JSONEncodable {
         query: SearchConsequenceQuery? = nil,
         automaticFacetFilters: SearchAutomaticFacetFilters? = nil,
         automaticOptionalFacetFilters: SearchAutomaticFacetFilters? = nil,
-        allowReRankingOnPersonalization: Bool? = nil
+        allowReRankingOnPersonalization: Bool? = nil,
+        disableNeuralSearch: Bool? = nil
     ) {
         self.similarQuery = similarQuery
         self.filters = filters
@@ -409,6 +412,7 @@ public struct SearchConsequenceParams: Codable, JSONEncodable {
         self.automaticFacetFilters = automaticFacetFilters
         self.automaticOptionalFacetFilters = automaticOptionalFacetFilters
         self.allowReRankingOnPersonalization = allowReRankingOnPersonalization
+        self.disableNeuralSearch = disableNeuralSearch
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -489,6 +493,7 @@ public struct SearchConsequenceParams: Codable, JSONEncodable {
         case automaticFacetFilters
         case automaticOptionalFacetFilters
         case allowReRankingOnPersonalization
+        case disableNeuralSearch
     }
 
     // Encodable protocol methods
@@ -578,6 +583,7 @@ public struct SearchConsequenceParams: Codable, JSONEncodable {
         try container.encodeIfPresent(self.automaticFacetFilters, forKey: .automaticFacetFilters)
         try container.encodeIfPresent(self.automaticOptionalFacetFilters, forKey: .automaticOptionalFacetFilters)
         try container.encodeIfPresent(self.allowReRankingOnPersonalization, forKey: .allowReRankingOnPersonalization)
+        try container.encodeIfPresent(self.disableNeuralSearch, forKey: .disableNeuralSearch)
     }
 }
 
@@ -662,5 +668,6 @@ extension SearchConsequenceParams: Hashable {
         hasher.combine(self.automaticFacetFilters?.hashValue)
         hasher.combine(self.automaticOptionalFacetFilters?.hashValue)
         hasher.combine(self.allowReRankingOnPersonalization?.hashValue)
+        hasher.combine(self.disableNeuralSearch?.hashValue)
     }
 }
