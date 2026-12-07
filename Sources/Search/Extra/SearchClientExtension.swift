@@ -599,8 +599,10 @@ public extension SearchClient {
         batchSize: Int = 1000,
         scopes: [ScopeType] = [.settings, .rules, .synonyms],
         requestOptions: RequestOptions? = nil,
-        chunkedOptions: ChunkedHelperOptions = ChunkedHelperOptions(maxRetries: ChunkedHelperOptions
-            .defaultReplaceAllObjectsMaxRetries)
+        chunkedOptions: ChunkedHelperOptions = ChunkedHelperOptions(
+            maxRetries: ChunkedHelperOptions
+                .defaultReplaceAllObjectsMaxRetries
+        )
     ) async throws -> ReplaceAllObjectsResponse {
         let requestOptions = self.withRequestID(requestOptions)
 

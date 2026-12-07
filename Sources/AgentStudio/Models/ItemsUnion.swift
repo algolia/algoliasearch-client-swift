@@ -47,8 +47,10 @@ public enum ItemsUnion: Codable, JSONEncodable, AbstractEncodable {
                 self = try .algoliaCompareProductsToolConfig(container.decode(AlgoliaCompareProductsToolConfig.self))
                 return
             case "algolia_display_results":
-                self = try .algoliaGroupedResultsCompatToolConfig(container
-                    .decode(AlgoliaGroupedResultsCompatToolConfig.self))
+                self = try .algoliaGroupedResultsCompatToolConfig(
+                    container
+                        .decode(AlgoliaGroupedResultsCompatToolConfig.self)
+                )
                 return
             case "algolia_grouped_results":
                 self = try .algoliaGroupedResultsToolConfig(container.decode(AlgoliaGroupedResultsToolConfig.self))

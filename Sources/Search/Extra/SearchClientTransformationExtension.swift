@@ -210,8 +210,10 @@ public extension SearchClient {
         batchSize: Int = 1000,
         scopes: [ScopeType] = [.settings, .rules, .synonyms],
         requestOptions: RequestOptions? = nil,
-        chunkedOptions: ChunkedHelperOptions = ChunkedHelperOptions(maxRetries: ChunkedHelperOptions
-            .defaultReplaceAllObjectsMaxRetries)
+        chunkedOptions: ChunkedHelperOptions = ChunkedHelperOptions(
+            maxRetries: ChunkedHelperOptions
+                .defaultReplaceAllObjectsMaxRetries
+        )
     ) async throws -> ReplaceAllObjectsWithTransformationResponse {
         _ = try self.resolvedIngestionClient()
 

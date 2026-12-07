@@ -22,9 +22,7 @@ public struct RecommendClientConfiguration: BaseConfiguration, Credentials {
     public var maxRateLimitRetries: Int
     // Request-ID tracing is only supported by the search, recommend and
     // composition APIs; computed so that it cannot be opted out of or into.
-    public var requestIDEnabled: Bool {
-        true
-    }
+    public var requestIDEnabled: Bool { true }
 
     public init(
         appID: String,
