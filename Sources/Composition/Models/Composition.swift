@@ -22,19 +22,22 @@ public struct Composition: Codable, JSONEncodable {
     /// it to execute the query. The main targeted index is replaced with the sorting strategy index it is mapped to. 
     /// Up to 20 sorting strategies can be defined.
     public var sortingStrategy: [String: String]?
+    public var metadata: CompositionMetadata?
 
     public init(
         objectID: String,
         name: String,
         description: String? = nil,
         behavior: CompositionBehavior,
-        sortingStrategy: [String: String]? = nil
+        sortingStrategy: [String: String]? = nil,
+        metadata: CompositionMetadata? = nil
     ) {
         self.objectID = objectID
         self.name = name
         self.description = description
         self.behavior = behavior
         self.sortingStrategy = sortingStrategy
+        self.metadata = metadata
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +46,7 @@ public struct Composition: Codable, JSONEncodable {
         case description
         case behavior
         case sortingStrategy
+        case metadata = "_metadata"
     }
 
     // Encodable protocol methods
@@ -54,6 +58,7 @@ public struct Composition: Codable, JSONEncodable {
         try container.encodeIfPresent(self.description, forKey: .description)
         try container.encode(self.behavior, forKey: .behavior)
         try container.encodeIfPresent(self.sortingStrategy, forKey: .sortingStrategy)
+        try container.encodeIfPresent(self.metadata, forKey: .metadata)
     }
 }
 
@@ -66,5 +71,6 @@ extension Composition: Hashable {
         hasher.combine(self.description?.hashValue)
         hasher.combine(self.behavior.hashValue)
         hasher.combine(self.sortingStrategy?.hashValue)
+        hasher.combine(self.metadata?.hashValue)
     }
 }

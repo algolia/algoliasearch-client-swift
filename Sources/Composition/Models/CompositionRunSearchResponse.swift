@@ -10,15 +10,20 @@ public struct CompositionRunSearchResponse: Codable, JSONEncodable {
     /// The objectID of the composition which generated this result set.
     public var objectID: String
     public var appliedRules: [CompositionRunAppliedRules]?
+    /// Number of inner queries from the composition run that contributed to billing. It is not the direct amount of
+    /// search requests billed but is used to calculate that value.
+    public var nbInnerQueries: Int?
 
-    public init(objectID: String, appliedRules: [CompositionRunAppliedRules]? = nil) {
+    public init(objectID: String, appliedRules: [CompositionRunAppliedRules]? = nil, nbInnerQueries: Int? = nil) {
         self.objectID = objectID
         self.appliedRules = appliedRules
+        self.nbInnerQueries = nbInnerQueries
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case objectID
         case appliedRules
+        case nbInnerQueries
     }
 
     public var additionalProperties: [String: AnyCodable] = [:]
@@ -43,9 +48,11 @@ public struct CompositionRunSearchResponse: Codable, JSONEncodable {
         self.objectID = objectID
         self.appliedRules = dictionary["appliedRules"]?.value as? [CompositionRunAppliedRules]
 
+        self.nbInnerQueries = dictionary["nbInnerQueries"]?.value as? Int
+
         for (key, value) in dictionary {
             switch key {
-            case "objectID", "appliedRules":
+            case "objectID", "appliedRules", "nbInnerQueries":
                 continue
             default:
                 self.additionalProperties[key] = value
@@ -59,6 +66,7 @@ public struct CompositionRunSearchResponse: Codable, JSONEncodable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(self.objectID, forKey: .objectID)
         try container.encodeIfPresent(self.appliedRules, forKey: .appliedRules)
+        try container.encodeIfPresent(self.nbInnerQueries, forKey: .nbInnerQueries)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
         try additionalPropertiesContainer.encodeMap(self.additionalProperties)
     }
@@ -70,9 +78,11 @@ public struct CompositionRunSearchResponse: Codable, JSONEncodable {
 
         self.objectID = try container.decode(String.self, forKey: .objectID)
         self.appliedRules = try container.decodeIfPresent([CompositionRunAppliedRules].self, forKey: .appliedRules)
+        self.nbInnerQueries = try container.decodeIfPresent(Int.self, forKey: .nbInnerQueries)
         let nonAdditionalPropertyKeys: Set = [
             "objectID",
             "appliedRules",
+            "nbInnerQueries",
         ]
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
         self.additionalProperties = try additionalPropertiesContainer.decodeMap(
@@ -88,6 +98,7 @@ extension CompositionRunSearchResponse: Hashable {
     public func hash(into hasher: inout Hasher) {
         hasher.combine(self.objectID.hashValue)
         hasher.combine(self.appliedRules?.hashValue)
+        hasher.combine(self.nbInnerQueries?.hashValue)
         hasher.combine(self.additionalProperties.hashValue)
     }
 }
