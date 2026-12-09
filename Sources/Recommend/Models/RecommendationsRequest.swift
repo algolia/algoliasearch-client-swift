@@ -8,6 +8,7 @@ import Foundation
 
 public enum RecommendationsRequest: Codable, JSONEncodable, AbstractEncodable {
     case trendingFacetsQuery(TrendingFacetsQuery)
+    case recommendedForYouQuery(RecommendedForYouQuery)
     case boughtTogetherQuery(BoughtTogetherQuery)
     case relatedQuery(RelatedQuery)
     case trendingItemsQuery(TrendingItemsQuery)
@@ -17,6 +18,8 @@ public enum RecommendationsRequest: Codable, JSONEncodable, AbstractEncodable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .trendingFacetsQuery(value):
+            try container.encode(value)
+        case let .recommendedForYouQuery(value):
             try container.encode(value)
         case let .boughtTogetherQuery(value):
             try container.encode(value)
@@ -33,6 +36,8 @@ public enum RecommendationsRequest: Codable, JSONEncodable, AbstractEncodable {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(TrendingFacetsQuery.self) {
             self = .trendingFacetsQuery(value)
+        } else if let value = try? container.decode(RecommendedForYouQuery.self) {
+            self = .recommendedForYouQuery(value)
         } else if let value = try? container.decode(BoughtTogetherQuery.self) {
             self = .boughtTogetherQuery(value)
         } else if let value = try? container.decode(RelatedQuery.self) {
@@ -56,6 +61,8 @@ public enum RecommendationsRequest: Codable, JSONEncodable, AbstractEncodable {
         switch self {
         case let .trendingFacetsQuery(value):
             value as TrendingFacetsQuery
+        case let .recommendedForYouQuery(value):
+            value as RecommendedForYouQuery
         case let .boughtTogetherQuery(value):
             value as BoughtTogetherQuery
         case let .relatedQuery(value):
