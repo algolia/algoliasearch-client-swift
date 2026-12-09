@@ -23,19 +23,24 @@ public struct SearchCondition: Codable, JSONEncodable {
     /// triggered, when the specific filter is selected. You can use `filters` on its own or combine it with the
     /// `pattern` parameter. You can't combine multiple filters with `OR` and you can't use numeric filters.
     public var filters: String?
+    /// Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these
+    /// values, the condition doesn't match, even if `context` matches. Requires `context`.
+    public var excludeContexts: [String]?
 
     public init(
         pattern: String? = nil,
         anchoring: SearchAnchoring? = nil,
         alternatives: Bool? = nil,
         context: String? = nil,
-        filters: String? = nil
+        filters: String? = nil,
+        excludeContexts: [String]? = nil
     ) {
         self.pattern = pattern
         self.anchoring = anchoring
         self.alternatives = alternatives
         self.context = context
         self.filters = filters
+        self.excludeContexts = excludeContexts
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -44,6 +49,7 @@ public struct SearchCondition: Codable, JSONEncodable {
         case alternatives
         case context
         case filters
+        case excludeContexts
     }
 
     // Encodable protocol methods
@@ -55,6 +61,7 @@ public struct SearchCondition: Codable, JSONEncodable {
         try container.encodeIfPresent(self.alternatives, forKey: .alternatives)
         try container.encodeIfPresent(self.context, forKey: .context)
         try container.encodeIfPresent(self.filters, forKey: .filters)
+        try container.encodeIfPresent(self.excludeContexts, forKey: .excludeContexts)
     }
 }
 
@@ -67,5 +74,6 @@ extension SearchCondition: Hashable {
         hasher.combine(self.alternatives?.hashValue)
         hasher.combine(self.context?.hashValue)
         hasher.combine(self.filters?.hashValue)
+        hasher.combine(self.excludeContexts?.hashValue)
     }
 }
