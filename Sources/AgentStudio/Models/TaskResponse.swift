@@ -9,13 +9,18 @@ import Foundation
 /// Response body for a completed task run.
 public struct TaskResponse: Codable, JSONEncodable {
     public var output: [String: AnyCodable]
+    /// Only for a decision task: the probability behind each output field. A number for a boolean field, and one number
+    /// per option for a choice field.
+    public var probabilities: [String: AnyCodable]?
 
-    public init(output: [String: AnyCodable]) {
+    public init(output: [String: AnyCodable], probabilities: [String: AnyCodable]? = nil) {
         self.output = output
+        self.probabilities = probabilities
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case output
+        case probabilities
     }
 
     // Encodable protocol methods
@@ -23,6 +28,7 @@ public struct TaskResponse: Codable, JSONEncodable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(self.output, forKey: .output)
+        try container.encodeIfPresent(self.probabilities, forKey: .probabilities)
     }
 }
 
@@ -31,5 +37,6 @@ extension TaskResponse: Equatable {}
 extension TaskResponse: Hashable {
     public func hash(into hasher: inout Hasher) {
         hasher.combine(self.output.hashValue)
+        hasher.combine(self.probabilities?.hashValue)
     }
 }

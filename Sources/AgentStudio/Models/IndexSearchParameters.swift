@@ -17,6 +17,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
     public var distinct: BooleanParam?
     public var facets: FacetsParam?
     public var custom: [String: AnyCodable]?
+    public var filters: FiltersParam?
 
     public init(
         query: TextParam? = nil,
@@ -26,7 +27,8 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         responseFields: StringArrayParam? = nil,
         distinct: BooleanParam? = nil,
         facets: FacetsParam? = nil,
-        custom: [String: AnyCodable]? = nil
+        custom: [String: AnyCodable]? = nil,
+        filters: FiltersParam? = nil
     ) {
         self.query = query
         self.hitsPerPage = hitsPerPage
@@ -36,6 +38,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         self.distinct = distinct
         self.facets = facets
         self.custom = custom
+        self.filters = filters
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +50,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         case distinct
         case facets
         case custom
+        case filters
     }
 
     // Encodable protocol methods
@@ -61,6 +65,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         try container.encodeIfPresent(self.distinct, forKey: .distinct)
         try container.encodeIfPresent(self.facets, forKey: .facets)
         try container.encodeIfPresent(self.custom, forKey: .custom)
+        try container.encodeIfPresent(self.filters, forKey: .filters)
     }
 }
 
@@ -76,5 +81,6 @@ extension IndexSearchParameters: Hashable {
         hasher.combine(self.distinct?.hashValue)
         hasher.combine(self.facets?.hashValue)
         hasher.combine(self.custom?.hashValue)
+        hasher.combine(self.filters?.hashValue)
     }
 }

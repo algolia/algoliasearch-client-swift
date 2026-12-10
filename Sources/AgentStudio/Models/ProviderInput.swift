@@ -6,7 +6,7 @@ import Foundation
     import AlgoliaCore
 #endif
 
-public enum ProviderInputNullable: Codable, JSONEncodable, AbstractEncodable {
+public enum ProviderInput: Codable, JSONEncodable, AbstractEncodable {
     case azureOpenAIProviderInput(AzureOpenAIProviderInput)
     case openAICompatibleProviderInput(OpenAICompatibleProviderInput)
     case openAIProviderInput(OpenAIProviderInput)
@@ -59,10 +59,7 @@ public enum ProviderInputNullable: Codable, JSONEncodable, AbstractEncodable {
         } else {
             throw DecodingError.typeMismatch(
                 Self.Type.self,
-                .init(
-                    codingPath: decoder.codingPath,
-                    debugDescription: "Unable to decode instance of ProviderInputNullable"
-                )
+                .init(codingPath: decoder.codingPath, debugDescription: "Unable to decode instance of ProviderInput")
             )
         }
     }
@@ -89,5 +86,5 @@ public enum ProviderInputNullable: Codable, JSONEncodable, AbstractEncodable {
     }
 }
 
-extension ProviderInputNullable: Equatable {}
-extension ProviderInputNullable: Hashable {}
+extension ProviderInput: Equatable {}
+extension ProviderInput: Hashable {}
