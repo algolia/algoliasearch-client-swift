@@ -48,5 +48,5 @@ extension Version: CustomStringConvertible {
 }
 
 public extension Version {
-    static let current: Version = .init(version: "9.55.1")
+    static let current: Version = .init(version: "9.56.0")
 }

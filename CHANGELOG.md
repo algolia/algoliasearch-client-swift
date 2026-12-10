@@ -1,3 +1,14 @@
+## [9.56.0](https://github.com/algolia/algoliasearch-client-swift/compare/9.55.1...9.56.0)
+
+- [32be00287c](https://github.com/algolia/api-clients-automation/commit/32be00287c) feat(specs): expose disableNeuralSearch search parameter ([#7469](https://github.com/algolia/api-clients-automation/pull/7469)) by [@philbooth](https://github.com/philbooth/)
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+- [24c4755109](https://github.com/algolia/api-clients-automation/commit/24c4755109) chore(deps): dependencies 2026-12-07 ([#7474](https://github.com/algolia/api-clients-automation/pull/7474)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [048db93a69](https://github.com/algolia/api-clients-automation/commit/048db93a69) fix(specs): clarify attributesForFaceting modifiers ([#7517](https://github.com/algolia/api-clients-automation/pull/7517)) by [@kai687](https://github.com/kai687/)
+- [baf21e0ddb](https://github.com/algolia/api-clients-automation/commit/baf21e0ddb) feat(specs): add nbInnerQueries to Composition Get, List, and Run responses ([#7515](https://github.com/algolia/api-clients-automation/pull/7515)) by [@gavinwade12](https://github.com/gavinwade12/)
+- [f996346969](https://github.com/algolia/api-clients-automation/commit/f996346969) feat(specs): add `excludeContexts` property to rule condition schema ([#7459](https://github.com/algolia/api-clients-automation/pull/7459)) by [@princess-myra](https://github.com/princess-myra/)
+- [79f93a4ba6](https://github.com/algolia/api-clients-automation/commit/79f93a4ba6) feat(specs): add recommended-for-you to getRecommendations ([#7518](https://github.com/algolia/api-clients-automation/pull/7518)) by [@raed667](https://github.com/raed667/)
+- [b17c37cf84](https://github.com/algolia/api-clients-automation/commit/b17c37cf84) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7468](https://github.com/algolia/api-clients-automation/pull/7468)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [9.55.1](https://github.com/algolia/algoliasearch-client-swift/compare/9.55.0...9.55.1)
 
 - [0e5a6b0bec](https://github.com/algolia/api-clients-automation/commit/0e5a6b0bec) docs(specs): Note Java waitForTasks overloads and fix Scala and Swift install notes [DOC-1971] ([#7325](https://github.com/algolia/api-clients-automation/pull/7325)) by [@gazconroy](https://github.com/gazconroy/)
