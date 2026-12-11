@@ -1,3 +1,7 @@
+## [9.57.0](https://github.com/algolia/algoliasearch-client-swift/compare/9.56.0...9.57.0)
+
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
 ## [9.56.0](https://github.com/algolia/algoliasearch-client-swift/compare/9.55.1...9.56.0)
 
 - [32be00287c](https://github.com/algolia/api-clients-automation/commit/32be00287c) feat(specs): expose disableNeuralSearch search parameter ([#7469](https://github.com/algolia/api-clients-automation/pull/7469)) by [@philbooth](https://github.com/philbooth/)
