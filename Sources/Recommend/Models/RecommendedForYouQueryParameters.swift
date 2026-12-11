@@ -43,6 +43,13 @@ public struct RecommendedForYouQueryParameters: Codable, JSONEncodable {
     /// Tags to apply to the query for [segmenting analytics
     /// data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
     public var analyticsTags: [String]?
+    /// Whether to enable rules.
+    public var enableRules: Bool?
+    /// Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context)
+    /// are strings that you can use to trigger matching rules.
+    public var ruleContexts: [String]?
+    /// Whether the search response should include detailed ranking information.
+    public var getRankingInfo: Bool?
 
     public init(
         userToken: String,
@@ -53,7 +60,10 @@ public struct RecommendedForYouQueryParameters: Codable, JSONEncodable {
         attributesToRetrieve: [String]? = nil,
         analytics: Bool? = nil,
         clickAnalytics: Bool? = nil,
-        analyticsTags: [String]? = nil
+        analyticsTags: [String]? = nil,
+        enableRules: Bool? = nil,
+        ruleContexts: [String]? = nil,
+        getRankingInfo: Bool? = nil
     ) {
         self.userToken = userToken
         self.filters = filters
@@ -64,6 +74,9 @@ public struct RecommendedForYouQueryParameters: Codable, JSONEncodable {
         self.analytics = analytics
         self.clickAnalytics = clickAnalytics
         self.analyticsTags = analyticsTags
+        self.enableRules = enableRules
+        self.ruleContexts = ruleContexts
+        self.getRankingInfo = getRankingInfo
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -76,6 +89,9 @@ public struct RecommendedForYouQueryParameters: Codable, JSONEncodable {
         case analytics
         case clickAnalytics
         case analyticsTags
+        case enableRules
+        case ruleContexts
+        case getRankingInfo
     }
 
     // Encodable protocol methods
@@ -91,6 +107,9 @@ public struct RecommendedForYouQueryParameters: Codable, JSONEncodable {
         try container.encodeIfPresent(self.analytics, forKey: .analytics)
         try container.encodeIfPresent(self.clickAnalytics, forKey: .clickAnalytics)
         try container.encodeIfPresent(self.analyticsTags, forKey: .analyticsTags)
+        try container.encodeIfPresent(self.enableRules, forKey: .enableRules)
+        try container.encodeIfPresent(self.ruleContexts, forKey: .ruleContexts)
+        try container.encodeIfPresent(self.getRankingInfo, forKey: .getRankingInfo)
     }
 }
 
@@ -107,5 +126,8 @@ extension RecommendedForYouQueryParameters: Hashable {
         hasher.combine(self.analytics?.hashValue)
         hasher.combine(self.clickAnalytics?.hashValue)
         hasher.combine(self.analyticsTags?.hashValue)
+        hasher.combine(self.enableRules?.hashValue)
+        hasher.combine(self.ruleContexts?.hashValue)
+        hasher.combine(self.getRankingInfo?.hashValue)
     }
 }
