@@ -8,15 +8,15 @@ import Foundation
 
 public struct CompositionSearchResponse<T: Codable>: Codable, JSONEncodable {
     public var compositions: CompositionsSearchResponse?
-    /// Search results.
-    public var results: [SearchResultsItem<T>]
+    /// Search result sets or provider payloads, in feed order.
+    public var results: [FeedResult<T>]
     /// Non-critical errors encountered while processing the request that may have affected the returned results (for
     /// example, an external provider failure that fell back to another result set).
     public var errors: [ProcessingError]?
 
     public init(
         compositions: CompositionsSearchResponse? = nil,
-        results: [SearchResultsItem<T>],
+        results: [FeedResult<T>],
         errors: [ProcessingError]? = nil
     ) {
         self.compositions = compositions
@@ -48,7 +48,7 @@ public struct CompositionSearchResponse<T: Codable>: Codable, JSONEncodable {
     public init(from dictionary: [String: AnyCodable]) throws {
         self.compositions = dictionary["compositions"]?.value as? CompositionsSearchResponse
 
-        guard let results = dictionary["results"]?.value as? [SearchResultsItem<T>] else {
+        guard let results = dictionary["results"]?.value as? [FeedResult<T>] else {
             throw GenericError(description: "Failed to cast")
         }
         self.results = results
@@ -81,7 +81,7 @@ public struct CompositionSearchResponse<T: Codable>: Codable, JSONEncodable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         self.compositions = try container.decodeIfPresent(CompositionsSearchResponse.self, forKey: .compositions)
-        self.results = try container.decode([SearchResultsItem<T>].self, forKey: .results)
+        self.results = try container.decode([FeedResult<T>].self, forKey: .results)
         self.errors = try container.decodeIfPresent([ProcessingError].self, forKey: .errors)
         let nonAdditionalPropertyKeys: Set = [
             "compositions",

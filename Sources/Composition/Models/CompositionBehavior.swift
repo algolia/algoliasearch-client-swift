@@ -6,10 +6,11 @@ import Foundation
     import AlgoliaCore
 #endif
 
-/// An object containing either an `injection` or `multifeed` behavior schema, but not both.
+/// An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
 public enum CompositionBehavior: Codable, JSONEncodable, AbstractEncodable {
     case compositionInjectionBehavior(CompositionInjectionBehavior)
     case compositionMultifeedBehavior(CompositionMultifeedBehavior)
+    case compositionPassthroughBehavior(CompositionPassthroughBehavior)
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
@@ -17,6 +18,8 @@ public enum CompositionBehavior: Codable, JSONEncodable, AbstractEncodable {
         case let .compositionInjectionBehavior(value):
             try container.encode(value)
         case let .compositionMultifeedBehavior(value):
+            try container.encode(value)
+        case let .compositionPassthroughBehavior(value):
             try container.encode(value)
         }
     }
@@ -27,6 +30,8 @@ public enum CompositionBehavior: Codable, JSONEncodable, AbstractEncodable {
             self = .compositionInjectionBehavior(value)
         } else if let value = try? container.decode(CompositionMultifeedBehavior.self) {
             self = .compositionMultifeedBehavior(value)
+        } else if let value = try? container.decode(CompositionPassthroughBehavior.self) {
+            self = .compositionPassthroughBehavior(value)
         } else {
             throw DecodingError.typeMismatch(
                 Self.Type.self,
@@ -44,6 +49,8 @@ public enum CompositionBehavior: Codable, JSONEncodable, AbstractEncodable {
             value as CompositionInjectionBehavior
         case let .compositionMultifeedBehavior(value):
             value as CompositionMultifeedBehavior
+        case let .compositionPassthroughBehavior(value):
+            value as CompositionPassthroughBehavior
         }
     }
 }
