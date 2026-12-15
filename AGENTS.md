@@ -64,7 +64,7 @@ Before editing ANY file, verify it's hand-written by checking `config/generation
 - **HTTP**: URLSession (Foundation)
 - **JSON**: Codable (Foundation)
 - **Build**: Swift Package Manager (SPM)
-- **Min version**: Swift 5.x
+- **Min version**: Swift 5.9 (`config/.swift-version`)
 
 ## Client Patterns
 
