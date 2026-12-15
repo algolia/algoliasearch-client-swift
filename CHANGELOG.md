@@ -1,3 +1,8 @@
+## [9.58.0](https://github.com/algolia/algoliasearch-client-swift/compare/9.57.0...9.58.0)
+
+- [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+- [9c0b2809bc](https://github.com/algolia/api-clients-automation/commit/9c0b2809bc) chore(deps): dependencies 2026-12-14 ([#7532](https://github.com/algolia/api-clients-automation/pull/7532)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [9.57.0](https://github.com/algolia/algoliasearch-client-swift/compare/9.56.0...9.57.0)
 
 - [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
