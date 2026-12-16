@@ -1417,6 +1417,7 @@ open class AgentStudioClient {
     /// - parameter endDate: (query) Filter conversations created before this date (format: YYYY-MM-DD). (optional)
     /// - parameter ephemeral: (query) Filter by ephemeral (not retained) conversations; omit to include both.
     /// (optional)
+    /// - parameter xAlgoliaSecureUserToken: (header) The X-Algolia-Secure-User-Token. (optional)
     /// - returns: [ConversationFullResponse]
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
     open func exportConversations(
@@ -1424,6 +1425,7 @@ open class AgentStudioClient {
         startDate: String? = nil,
         endDate: String? = nil,
         ephemeral: Bool? = nil,
+        xAlgoliaSecureUserToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ConversationFullResponse] {
         let response: Response<[ConversationFullResponse]> = try await exportConversationsWithHTTPInfo(
@@ -1431,6 +1433,7 @@ open class AgentStudioClient {
             startDate: startDate,
             endDate: endDate,
             ephemeral: ephemeral,
+            xAlgoliaSecureUserToken: xAlgoliaSecureUserToken,
             requestOptions: requestOptions
         )
 
@@ -1452,6 +1455,8 @@ open class AgentStudioClient {
     // - parameter endDate: (query) Filter conversations created before this date (format: YYYY-MM-DD). (optional)
     //
     // - parameter ephemeral: (query) Filter by ephemeral (not retained) conversations; omit to include both. (optional)
+    //
+    // - parameter xAlgoliaSecureUserToken: (header) The X-Algolia-Secure-User-Token. (optional)
     // - returns: RequestBuilder<[ConversationFullResponse]>
 
     open func exportConversationsWithHTTPInfo(
@@ -1459,6 +1464,7 @@ open class AgentStudioClient {
         startDate: String? = nil,
         endDate: String? = nil,
         ephemeral: Bool? = nil,
+        xAlgoliaSecureUserToken: String? = nil,
         requestOptions userRequestOptions: RequestOptions? = nil
     ) async throws -> Response<[ConversationFullResponse]> {
         guard !agentId.isEmpty else {
@@ -1482,7 +1488,9 @@ open class AgentStudioClient {
             "ephemeral": ephemeral?.encodeToJSON(),
         ]
 
-        let nillableHeaders: [String: Any?]? = nil
+        let nillableHeaders: [String: Any?]? = [
+            "X-Algolia-Secure-User-Token": xAlgoliaSecureUserToken?.encodeToJSON(),
+        ]
 
         let headers = APIHelper.rejectNilHeaders(nillableHeaders)
 
